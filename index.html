@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mwilima Liyoni</title>
+<meta name="claude:search" content="Portfolio of Mwilima Liyoni, a freelance Flutter developer. Shows services, projects, skills and contact details in a dark copper one-page design.">
+<meta name="description" content="Freelance Flutter developer in Zambia. Supabase backends, payments, UI integration and app fixes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: split hero with a resizable app preview, then services, work, skills, contact */
+:root{--bg:#0e1c1a;--panel:#152825;--line:#2a443f;--fg:#eef3ef;--muted:#a3bab3;--copper:#e8915a;--mint:#7fd1b9;--on:#1c0f07;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 var(--body)}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.5vw,4.3rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0}a{color:var(--copper)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding-block:1.25rem;align-items:center}
+.mark{font:800 1.1rem var(--display);background:var(--copper);color:var(--on);border-radius:12px 12px 12px 2px;padding:.35rem .65rem}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--fg)}
+section{padding-block:3.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-block:2.5rem 3.5rem}
+.hero>*{min-width:0}
+.hero h1 span{color:var(--copper)}
+.lead{color:var(--muted);font-size:1.15rem;margin-top:1.25rem;max-width:34rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:700}
+.btn.main{background:var(--copper);border-color:var(--copper);color:var(--on)}
+.status{margin-top:1.25rem;font-size:.95rem;color:var(--mint)}
+/* preview */
+.stage{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.tabs{display:flex;gap:.25rem;background:var(--panel);padding:.25rem;border-radius:999px}
+.tabs button{font:500 .9rem var(--body);background:none;border:0;color:var(--muted);padding:.4rem .95rem;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.frame{height:400px;width:200px;max-width:100%;border:8px solid #050b0a;border-radius:32px;background:var(--panel);overflow:hidden;transition:width .55s cubic-bezier(.3,.9,.3,1),height .55s cubic-bezier(.3,.9,.3,1),border-radius .55s;box-shadow:0 30px 60px -25px #000}
+.frame[data-d=tablet]{width:330px;height:400px;border-radius:22px}
+.frame[data-d=web]{width:430px;height:290px;border-radius:12px}
+.app{padding:14px;display:grid;gap:10px;grid-template-columns:1fr;align-content:start}
+.frame[data-d=tablet] .app{grid-template-columns:1fr 1fr}
+.frame[data-d=web] .app{grid-template-columns:1fr 1fr 1fr}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:600 .95rem var(--display)}
+.bar i{width:22px;height:22px;border-radius:50%;background:var(--mint)}
+.tile{height:88px;border-radius:14px;background:var(--line);padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;animation:rise .6s both}
+.tile b{height:7px;width:75%;border-radius:4px;background:var(--fg);opacity:.75}.tile b+b{width:45%;opacity:.35}
+.tile.c{background:var(--copper)}.tile.c b{background:var(--on)}
+.tile:nth-child(3){animation-delay:.08s}.tile:nth-child(4){animation-delay:.16s}.tile:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(14px)}}
+.cap{font-size:.85rem;color:var(--muted)}
+/* services */
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.services article{grid-column:span 2;background:var(--panel);border-radius:18px;padding:1.4rem;min-width:0}
+.services article:nth-child(n+4){grid-column:span 3}
+.services p,.work p{color:var(--muted);margin-top:.6rem}
+.services h3{color:var(--copper)}
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.work article{background:var(--panel);border-radius:22px;overflow:hidden;min-width:0}
+.art{display:block;width:100%;height:auto;background:var(--line)}
+.body{padding:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem;font-size:.9rem}
+dl{margin:0;display:grid;grid-template-columns:11rem 1fr;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding-block:1rem;border-bottom:1px solid var(--line);min-width:0}
+dt{font:600 1.05rem var(--display);color:var(--mint)}dd{color:var(--muted)}
+.about{max-width:40rem;font-size:1.15rem}
+.contact{background:var(--copper);color:var(--on);border-radius:26px;padding:clamp(1.4rem,4vw,2.5rem)}
+.contact ul{list-style:none;margin:1.5rem 0 0;padding:0}
+.contact li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;border-top:1px solid #1c0f0740;padding-block:.9rem}
+.contact li b{width:6.5rem}
+.contact a{color:var(--on);font-weight:700;overflow-wrap:anywhere;flex:1;min-width:0}
+.contact button{font:700 .85rem var(--body);background:var(--on);color:var(--fg);border:0;border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+.contact :focus-visible{outline-color:var(--on)}
+footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9rem}
+@media (max-width:800px){.hero,.work{grid-template-columns:1fr}.services article,.services article:nth-child(n+4){grid-column:1/-1}
+.frame[data-d=tablet]{width:310px}.frame[data-d=web]{width:100%;height:270px}
+dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:.25rem}}
+@media (max-width:520px){.contact li b{width:100%}.contact a{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><span class="mark">ML</span>
+<ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<header class="hero">
+<div>
+<h1>Mwilima Liyoni builds <span>Flutter apps</span> with Supabase.</h1>
+<p class="lead">Freelance developer in Zambia. I set up backends, integrate payments and UI designs, and fix and smooth out apps that already exist.</p>
+<div class="row"><a class="btn main" href="#contact">Discuss your project</a><a class="btn" href="#work">See my work</a></div>
+<p class="status">Available for new projects, full time</p>
+</div>
+<div class="stage">
+<div class="tabs" role="group" aria-label="Preview screen size">
+<button type="button" data-d="phone" aria-pressed="true">Phone</button>
+<button type="button" data-d="tablet" aria-pressed="false">Tablet</button>
+<button type="button" data-d="web" aria-pressed="false">Web</button></div>
+<div class="frame" id="frame" data-d="phone" aria-hidden="true"><div class="app">
+<div class="bar"><span>Your app</span><i></i></div>
+<div class="tile c"><b></b><b></b></div><div class="tile"><b></b><b></b></div><div class="tile"><b></b><b></b></div><div class="tile"><b></b><b></b></div></div></div>
+<p class="cap">One codebase, any screen. Try the buttons.</p>
+</div>
+</header>
+
+<main>
+<section id="services"><h2>What you can hire me for</h2>
+<div class="services">
+<article><h3>Supabase backends</h3><p>Sign-in, file storage, realtime data, database operations and row-level security for your app.</p></article>
+<article><h3>Payment integration</h3><p>Adding a payment system to your Flutter app, using a provider that fits your market.</p></article>
+<article><h3>Fixes and polish</h3><p>Tracking down errors and making an existing app feel smoother to use.</p></article>
+<article><h3>UI integration</h3><p>Bringing Figma designs and external components or pages into your app, with responsive layouts and animations.</p></article>
+<article><h3>New Flutter apps</h3><p>Small, focused apps built from scratch for mobile, web or desktop.</p></article>
+</div></section>
+
+<section id="work"><h2>Projects</h2>
+<div class="work">
+<article>
+<svg class="art" viewBox="0 0 400 200" role="img" aria-label="Illustration of chat bubbles">
+<rect x="50" y="34" width="190" height="42" rx="21" fill="#7fd1b9"/><rect x="160" y="88" width="190" height="42" rx="21" fill="#e8915a"/><rect x="50" y="142" width="120" height="34" rx="17" fill="#eef3ef"/>
+<g fill="#0e1c1a"><rect x="72" y="51" width="130" height="8" rx="4"/><rect x="182" y="105" width="140" height="8" rx="4"/><circle cx="85" cy="159" r="5"/><circle cx="110" cy="159" r="5"/><circle cx="135" cy="159" r="5"/></g></svg>
+<div class="body"><h3>Communication app</h3><p>A Flutter app for staying in touch, with user accounts and file storage handled by Supabase.</p>
+<ul class="chips"><li>Flutter</li><li>Supabase Auth</li><li>Supabase Storage</li></ul></div></article>
+<article>
+<svg class="art" viewBox="0 0 400 200" role="img" aria-label="Illustration of note cards">
+<rect x="64" y="30" width="130" height="140" rx="14" fill="#e8915a"/><rect x="208" y="30" width="128" height="64" rx="14" fill="#eef3ef"/><rect x="208" y="106" width="128" height="64" rx="14" fill="#7fd1b9"/>
+<g fill="#0e1c1a"><rect x="82" y="52" width="80" height="10" rx="5"/><rect x="82" y="78" width="94" height="6" rx="3"/><rect x="82" y="94" width="94" height="6" rx="3"/><rect x="82" y="110" width="60" height="6" rx="3"/><rect x="226" y="50" width="70" height="8" rx="4"/><rect x="226" y="68" width="92" height="6" rx="3"/><rect x="226" y="126" width="60" height="8" rx="4"/><rect x="226" y="144" width="92" height="6" rx="3"/></g></svg>
+<div class="body"><h3>Note app</h3><p>A note-taking app built in Flutter, with sign-in and storage running on a Supabase backend.</p>
+<ul class="chips"><li>Flutter</li><li>Supabase Auth</li><li>Supabase Storage</li></ul></div></article>
+</div>
+<p class="cap" style="margin-top:1rem">Project artwork is illustrative, not app screenshots.</p></section>
+
+<section id="skills"><h2>Skills</h2>
+<dl>
+<dt>Flutter</dt><dd>State management, animations, responsive layouts, external UI components</dd>
+<dt>Supabase</dt><dd>Auth, storage, realtime, row-level security, insert, update, upsert and delete operations</dd>
+<dt>Platforms</dt><dd>Android, iOS, web, Windows, macOS and Linux</dd>
+<dt>Language</dt><dd>Fluent English</dd>
+</dl></section>
+
+<section id="about"><h2>About me</h2>
+<p class="about">I started with Flutter in 2025 and have been building with it since. I chose Supabase as my backend and have focused on learning it well. I enjoy working with other developers and small businesses, and I'll tell you plainly what I can deliver before we start.</p></section>
+
+<section id="contact"><div class="contact"><h2 style="margin:0">Let's talk about your app</h2>
+<p>Send me what you need built or fixed. Pricing depends on the project.</p>
+<ul>
+<li><b>WhatsApp</b><a href="https://wa.me/260966688651" target="_blank" rel="noopener">+260 966 688 651</a><button type="button" data-copy="+260966688651">Copy</button></li>
+<li><b>Telegram</b><a href="https://t.me/bgcmello" target="_blank" rel="noopener">t.me/bgcmello</a><button type="button" data-copy="https://t.me/bgcmello">Copy</button></li>
+<li><b>Email</b><a href="mailto:bgcmello.dev@gmail.com">bgcmello.dev@gmail.com</a><button type="button" data-copy="bgcmello.dev@gmail.com">Copy</button></li>
+</ul></div></section>
+</main>
+<footer>Mwilima Liyoni, Flutter developer, Zambia (UTC+2)</footer>
+</div>
+<script>
+const frame=document.getElementById('frame'),tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{frame.dataset.d=b.dataset.d;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b))}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
+const fail=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'};
+navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(done,fail):fail()}));
+</script>
+</body>
+</html>
